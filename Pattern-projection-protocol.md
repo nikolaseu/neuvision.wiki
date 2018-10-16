@@ -90,49 +90,7 @@ If the request is executed correctly the result will be just null (if it fails y
 
 ## Project sequence of patterns
 
-This will display a sequence of patterns specified by their ids.
-
-### Request
-
-```json
-{
-	"jsonrpc": "2.0",
-	"id": 2
-	"method": "projector.projectPatterns",
-	"params": {
-		"patterns": [
-			{
-				"id": 0
-			}, {
-				"id": 1
-			}, {
-				"id": 2
-			}, {
-				"id": 13
-			}
-		],
-		"delay": 200, // minimum delay between patterns, in msecs
-	}
-}
-```
-
-### Response
-
-If the request is executed correctly the result will be just null (if it fails you'll get the standard error response!).
-
-```json
-{
-	"jsonrpc": "2.0",
-	"id": 2
-	"result": {}
-}
-```
-
-# TODO
-
-## Project sequence of patterns (v2)
-
-This will display a sequence of patterns specified by their ids but I would like to add extra parameters:
+This will display a sequence of patterns specified by their ids. Extra parameters can also be used to indicate offset or wrapping mode (somewhat similar to OpenGL textures).
 
 ### Request
 
@@ -148,8 +106,8 @@ This will display a sequence of patterns specified by their ids but I would like
 				// other optional parameters like:
 				"offset": { 
 					// where should the pattern be positioned
-					"x": 0, // default == 0
-					"y": 0 // default == 0
+					"x": 640, // default == 0
+					"y": 360 // default == 0
 				},
 				"wrap": { 
 					// how should the pattern be extended to fill the screen?
@@ -179,8 +137,6 @@ If the request is executed correctly the result will be just null (if it fails y
 {
 	"jsonrpc": "2.0",
 	"id": 2
-	"result": {
-		"taskId": 234 // a number that can be used to cancel or see the status of the projection in progress
-	}
+	"result": {}
 }
 ```
